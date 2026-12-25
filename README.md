@@ -10,7 +10,7 @@
 
 </div>
 
-O ShellNod fica quieto enquanto o Claude Code, o Codex e o OpenCode trabalham. Quando um deles para e pergunta, ele te chama, e
-você responde dali, no computador ou no celular.
+O ShellNod fica quieto enquanto o Claude Code, o Codex e o OpenCode trabalham. Se o Claude ou o Codex
+pergunta, você responde dali, no computador ou no celular. Quando qualquer um termina, ele te avisa.
 
 Vai ser grátis, para Windows e Linux, com app para Android. Os instaladores vão aparecer aqui quando o app for lançado.
