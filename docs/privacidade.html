@@ -42,7 +42,7 @@ section { padding-block: var(--section-space); position: relative; }
 /* Topo */
 .top { position: sticky; top: 0; z-index: 20; height: var(--header); }
 .top .wrap { display: flex; align-items: center; gap: 28px; height: 100%; }
-.brand { display: grid; min-height: 40px; align-items: center; } .brand svg { display: block; height: 28px; width: auto; }
+.brand { display: grid; min-height: 40px; align-items: center; } .brand > svg { display: block; height: 28px; width: auto; overflow: visible; }
 .top nav { display: flex; gap: 26px; margin-inline: auto; font-size: .9375rem; } .top nav a { padding: 8px 0; text-decoration: none; } .top nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
 .cta { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border: 0; border-radius: 10px; background: var(--ink); color: #fff; font-weight: 600; text-decoration: none; transition: transform .18s var(--ease), background .18s; }
 .cta:hover { transform: translateY(-2px); background: #2c3038; } .cta:active { transform: none; }
@@ -83,22 +83,288 @@ section { padding-block: var(--section-space); position: relative; }
 .join { max-width: 520px; } .join label { display: block; margin-bottom: 8px; font-weight: 600; } .join-row { display: flex; gap: 10px; }
 .join input { flex: 1; min-width: 0; height: 48px; padding: 0 16px; border: 1px solid #6b717d; border-radius: 10px; background: #fff; color: var(--ink); font: inherit; } .join input::placeholder { color: #5f6570; } .join input[aria-invalid="true"] { border-color: #b3261e; box-shadow: 0 0 0 1px #b3261e; }
 .join-error { min-height: 24px; margin-top: 6px; font-size: .875rem; font-weight: 600; } .join .trap { position: absolute; left: -9999px; } .join-done { padding: 22px; border-radius: 14px; background: var(--box); }
-.foot { padding: 56px 0 96px; } .foot .cols { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.3fr; gap: 32px; } .foot svg { height: 28px; width: auto; } .foot p { margin-top: 12px; color: var(--soft); } .foot li { min-height: 34px; } .foot li a { display: inline-block; padding: 5px 0; color: var(--soft); text-decoration: none; } .foot li a:hover { color: inherit; text-decoration: underline; } .foot .fine { margin-top: 36px; font-size: .875rem; }
+.foot { padding: 56px 0 96px; } .foot .cols { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.3fr; gap: 32px; } .foot .cols > div > svg { height: 28px; width: auto; overflow: visible; } .foot p { margin-top: 12px; color: var(--soft); } .foot li { min-height: 34px; } .foot li a { display: inline-block; padding: 5px 0; color: var(--soft); text-decoration: none; } .foot li a:hover { color: inherit; text-decoration: underline; } .foot .fine { margin-top: 36px; font-size: .875rem; }
 
 .js [data-reveal] { opacity: 0; transform: translateY(20px); } .js [data-reveal].in { opacity: 1; transform: none; transition: opacity .42s var(--ease), transform .42s var(--ease); }
 
 @media (max-width: 999px) { .top nav { display: none; } .menu { display: block; } .top .cta { margin-left: auto; } .top .wrap { gap: 8px; } }
 @media (max-width: 600px) {
-  .top .cta { min-height: 44px; padding: 0 12px; } .brand svg { height: 26px; } .actions .cta { width: 100%; } .actions { gap: 4px 24px; margin-top: 22px; } .lead { margin-top: 16px; }
+  .top .cta { min-height: 44px; padding: 0 12px; } .brand > svg { height: 26px; } .actions .cta { width: 100%; } .actions { gap: 4px 24px; margin-top: 22px; } .lead { margin-top: 16px; }
   .join-row { flex-direction: column; } .join input { flex: none; } .foot .cols { grid-template-columns: 1fr 1fr; } .foot .cols > :first-child, .foot .cols > :last-child { grid-column: 1 / -1; } .foot { padding-top: 44px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } .js [data-reveal] { opacity: 1; transform: none; } }
 .top .cta { white-space: nowrap; }
-@media (max-width: 380px) { .top .wrap { padding-inline: 16px; gap: 4px; } .top .brand svg { height: 23px; } .top .cta { padding: 0 10px; font-size: .875rem; } .chapter-tabs { gap: 4px; } .chapter-tabs button { padding: 0 2px; font-size: .75rem; } }
+@media (max-width: 380px) { .top .wrap { padding-inline: 16px; gap: 4px; } .top .brand > svg { height: 23px; } .top .cta { padding: 0 10px; font-size: .875rem; } .chapter-tabs { gap: 4px; } .chapter-tabs button { padding: 0 2px; font-size: .75rem; } }
+/* O símbolo do ShellNod parado: nas cenas (.mark), grande na página (.sig) e no logo. O movimento é de shell-symbol.js. */
+.mark { overflow: visible; color: var(--wait); }
+.shell-symbol g { transform-box: view-box; transform-origin: 50px 32px; }
+.shell-symbol .icon-motion__chevron { transform-origin: 32px 32px; }
+.brand-symbol__wave, .brand-symbol__floor { opacity: 0; }
+.sig { display: block; }
+.sig, .logo-symbol { overflow: visible; }
 .legal{max-width:820px;padding-block:72px 112px}.legal h1+p{margin-top:16px;color:#4d5563}.legal h2{font-size:1.625rem;margin-top:48px}.legal h2~p,.legal ul{margin-top:12px;color:#4d5563}.legal ul{list-style:disc;padding-left:22px}.legal li+li{margin-top:6px}.legal li b{color:var(--ink)}.legal a{color:var(--ink);text-underline-offset:4px;overflow-wrap:anywhere}.legal mark{padding:2px 6px;background:var(--amber);color:var(--ink)}</style></head>
-<body id="top"><header class="top tone-light"><div class="wrap"><a class="brand" href="./#top" aria-label="ShellNod, início"><svg xmlns="http://www.w3.org/2000/svg" width="298.27" height="64" viewBox="0 0 298.27 64" role="img" aria-label="ShellNod"><g transform="translate(-6.268 -10.227) scale(1.32)"><path d="M10 13l19 19-19 19" stroke="#16181D" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="50" cy="32" r="8" fill="#16181D"/></g><path fill="#0B0C0F" d="M105.26 49.77Q101.05 49.77 97.98 48.28Q94.92 46.80 93.17 44.14Q91.42 41.48 91.14 37.94L97.46 37.55Q97.74 39.76 98.73 41.29Q99.71 42.82 101.36 43.61Q103.01 44.40 105.36 44.40Q107.37 44.40 108.78 43.90Q110.20 43.40 110.94 42.42Q111.68 41.43 111.68 40.00Q111.68 38.70 111.06 37.67Q110.43 36.65 108.66 35.81Q106.89 34.97 103.40 34.15Q99.18 33.20 96.64 31.98Q94.10 30.75 92.96 28.91Q91.81 27.07 91.81 24.29Q91.81 21.32 93.29 19.05Q94.78 16.77 97.50 15.50Q100.23 14.23 104.07 14.23Q108.14 14.23 110.96 15.69Q113.79 17.15 115.41 19.69Q117.04 22.23 117.43 25.54L111.15 25.82Q110.91 23.95 110.03 22.57Q109.14 21.18 107.63 20.39Q106.12 19.60 103.97 19.60Q101.29 19.60 99.73 20.82Q98.18 22.04 98.18 24.05Q98.18 25.44 98.82 26.35Q99.47 27.26 101.14 27.91Q102.82 28.55 105.84 29.27Q110.39 30.23 113.07 31.71Q115.75 33.20 116.90 35.16Q118.05 37.12 118.05 39.66Q118.05 42.77 116.47 45.05Q114.89 47.32 112.01 48.55Q109.14 49.77 105.26 49.77ZM124.36 49.00L124.36 15.00L130.49 15.00L130.49 29.27L129.72 29.27Q130.10 27.07 131.25 25.65Q132.40 24.24 134.08 23.55Q135.75 22.85 137.76 22.85Q140.59 22.85 142.53 24.07Q144.47 25.30 145.45 27.50Q146.43 29.70 146.43 32.57L146.43 49.00L140.30 49.00L140.30 34.06Q140.30 30.95 139.25 29.39Q138.20 27.83 135.95 27.83Q133.45 27.83 131.97 29.46Q130.49 31.09 130.49 34.20L130.49 49.00ZM163.57 49.57Q159.74 49.57 156.92 47.92Q154.09 46.27 152.56 43.25Q151.03 40.24 151.03 36.21Q151.03 32.19 152.56 29.20Q154.09 26.21 156.89 24.53Q159.70 22.85 163.43 22.85Q167.07 22.85 169.82 24.48Q172.58 26.11 174.06 29.17Q175.55 32.24 175.55 36.55L175.55 37.94L157.40 37.94Q157.59 41.29 159.24 42.99Q160.89 44.69 163.62 44.69Q165.68 44.69 167.05 43.76Q168.41 42.82 168.94 41.15L175.21 41.53Q174.16 45.26 171.07 47.42Q167.98 49.57 163.57 49.57ZM157.40 33.82L169.23 33.82Q169.03 30.71 167.45 29.20Q165.87 27.69 163.43 27.69Q160.99 27.69 159.38 29.27Q157.78 30.85 157.40 33.82ZM186.70 49.00Q183.93 49.00 182.25 47.56Q180.58 46.13 180.58 42.97L180.58 15.00L186.70 15.00L186.70 42.34Q186.70 43.30 187.21 43.78Q187.71 44.26 188.62 44.26L190.49 44.26L190.49 49.00ZM200.44 49.00Q197.66 49.00 195.99 47.56Q194.31 46.13 194.31 42.97L194.31 15.00L200.44 15.00L200.44 42.34Q200.44 43.30 200.94 43.78Q201.44 44.26 202.35 44.26L204.22 44.26L204.22 49.00ZM208.63 49.00L208.63 15.00L215.91 15.00L230.56 40.57L230.56 15.00L236.79 15.00L236.79 49.00L229.32 49.00L214.86 24.15L214.86 49.00ZM254.59 49.57Q250.81 49.57 247.96 47.92Q245.11 46.27 243.55 43.25Q242.00 40.24 242.00 36.21Q242.00 32.14 243.55 29.15Q245.11 26.16 247.96 24.51Q250.81 22.85 254.59 22.85Q258.37 22.85 261.20 24.51Q264.02 26.16 265.58 29.15Q267.14 32.14 267.14 36.21Q267.14 40.24 265.58 43.25Q264.02 46.27 261.20 47.92Q258.37 49.57 254.59 49.57ZM254.59 44.59Q257.56 44.59 259.16 42.39Q260.77 40.19 260.77 36.21Q260.77 32.29 259.16 30.06Q257.56 27.83 254.59 27.83Q251.62 27.83 249.99 30.06Q248.37 32.29 248.37 36.21Q248.37 40.19 249.99 42.39Q251.62 44.59 254.59 44.59ZM280.97 49.57Q277.71 49.57 275.34 47.95Q272.97 46.32 271.68 43.30Q270.39 40.28 270.39 36.21Q270.39 32.14 271.68 29.13Q272.97 26.11 275.37 24.48Q277.76 22.85 280.97 22.85Q283.65 22.85 285.69 23.95Q287.72 25.06 288.78 27.07L288.78 15.00L294.91 15.00L294.91 49.00L289.06 49.00L288.92 45.22Q287.87 47.28 285.76 48.43Q283.65 49.57 280.97 49.57ZM282.84 44.59Q284.75 44.59 286.07 43.64Q287.39 42.68 288.08 40.79Q288.78 38.90 288.78 36.21Q288.78 33.48 288.08 31.62Q287.39 29.75 286.07 28.79Q284.75 27.83 282.84 27.83Q280.06 27.83 278.41 30.06Q276.76 32.29 276.76 36.21Q276.76 40.05 278.41 42.32Q280.06 44.59 282.84 44.59Z"/></svg></a><nav aria-label="Seções"><a href="./#chama">Como ele chama</a><a href="./#juntos">Todos os agentes</a><a href="./#celular">No celular</a><a href="./#preco">Preço</a><a href="./#duvidas">Dúvidas</a></nav><a class="cta" data-cta="primary" href="./#lista">Quero ser avisado</a><details class="menu"><summary aria-label="Abrir o menu"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></summary><div><a href="./#chama">Como ele chama</a><a href="./#juntos">Todos os agentes</a><a href="./#celular">No celular</a><a href="./#preco">Preço</a><a href="./#duvidas">Dúvidas</a></div></details></div></header><main class="tone-white"><div class="wrap legal"><h1>Política de privacidade</h1><p>Vale desde 25 de dezembro de 2026.</p><h2>Quem cuida dos seus dados</h2><p>Danilo Pontes, responsável pela DevTech, que faz o ShellNod. Para qualquer assunto desta página, escreva para <a href="mailto:devtech.suport@gmail.com">devtech.suport@gmail.com</a>.</p><h2>O que guardamos</h2><ul><li><b>Seu e-mail</b>, quando você entra na lista de espera.</li><li><b>De qual divulgação você veio</b>, se o link que você abriu tiver essa marcação.</li><li><b>A data</b> em que você entrou.</li></ul><p>Não pedimos nome, telefone nem documento.</p><h2>Para que usamos</h2><p>Só para avisar sobre o lançamento do ShellNod e saber qual divulgação funcionou. Fazemos isso porque você pediu para entrar na lista. Se não quiser deixar o e-mail, nada muda: o site continua aberto, você só não recebe o aviso.</p><h2>Quanto tempo fica guardado</h2><p>Até 12 meses depois da data em que você entrou, ou até você pedir para sair, o que vier primeiro. Depois disso, apagamos.</p><h2>Com quem compartilhamos</h2><p>Não vendemos nem emprestamos seu e-mail. Ele passa só pelos serviços que contratamos para hospedar o site, guardar a lista e enviar o aviso, que usam os dados apenas para isso. Esses serviços podem ficar fora do Brasil e registrar dados técnicos, como o endereço IP, por segurança.</p><h2>Cookies e rastreamento</h2><p>Este site não usa cookies, anúncios nem ferramentas que acompanham você por outros sites. Se um dia usar, pediremos sua permissão antes.</p><h2>Seus direitos</h2><p>A Lei Geral de Proteção de Dados (art. 18) garante que você pode, de graça e a qualquer momento:</p><ul><li>confirmar se temos dados seus e receber uma cópia;</li><li>corrigir o que estiver errado;</li><li>pedir para bloquear, anonimizar ou apagar;</li><li>levar seus dados para outro serviço;</li><li>saber com quem compartilhamos;</li><li>saber o que acontece se não der a permissão;</li><li>retirar a permissão e sair da lista.</li></ul><p>É só escrever para <a href="mailto:devtech.suport@gmail.com">devtech.suport@gmail.com</a>. Se a resposta não resolver, você pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD).</p><h2>E o aplicativo?</h2><p>Esta página vale para o site e a lista de espera. O aplicativo terá a própria política, publicada antes de o download abrir.</p><h2>Mudanças</h2><p>Se algo aqui mudar, trocamos a data no começo da página. Se a mudança for importante, avisamos por e-mail quem está na lista.</p></div></main><footer class="foot tone-dark"><div class="wrap"><div class="cols"><div><svg xmlns="http://www.w3.org/2000/svg" width="298.27" height="64" viewBox="0 0 298.27 64" role="img" aria-label="ShellNod"><g transform="translate(-6.268 -10.227) scale(1.32)"><path d="M10 13l19 19-19 19" stroke="#FFB224" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="50" cy="32" r="8" fill="#FFB224"/></g><path fill="#F7F8FA" d="M105.26 49.77Q101.05 49.77 97.98 48.28Q94.92 46.80 93.17 44.14Q91.42 41.48 91.14 37.94L97.46 37.55Q97.74 39.76 98.73 41.29Q99.71 42.82 101.36 43.61Q103.01 44.40 105.36 44.40Q107.37 44.40 108.78 43.90Q110.20 43.40 110.94 42.42Q111.68 41.43 111.68 40.00Q111.68 38.70 111.06 37.67Q110.43 36.65 108.66 35.81Q106.89 34.97 103.40 34.15Q99.18 33.20 96.64 31.98Q94.10 30.75 92.96 28.91Q91.81 27.07 91.81 24.29Q91.81 21.32 93.29 19.05Q94.78 16.77 97.50 15.50Q100.23 14.23 104.07 14.23Q108.14 14.23 110.96 15.69Q113.79 17.15 115.41 19.69Q117.04 22.23 117.43 25.54L111.15 25.82Q110.91 23.95 110.03 22.57Q109.14 21.18 107.63 20.39Q106.12 19.60 103.97 19.60Q101.29 19.60 99.73 20.82Q98.18 22.04 98.18 24.05Q98.18 25.44 98.82 26.35Q99.47 27.26 101.14 27.91Q102.82 28.55 105.84 29.27Q110.39 30.23 113.07 31.71Q115.75 33.20 116.90 35.16Q118.05 37.12 118.05 39.66Q118.05 42.77 116.47 45.05Q114.89 47.32 112.01 48.55Q109.14 49.77 105.26 49.77ZM124.36 49.00L124.36 15.00L130.49 15.00L130.49 29.27L129.72 29.27Q130.10 27.07 131.25 25.65Q132.40 24.24 134.08 23.55Q135.75 22.85 137.76 22.85Q140.59 22.85 142.53 24.07Q144.47 25.30 145.45 27.50Q146.43 29.70 146.43 32.57L146.43 49.00L140.30 49.00L140.30 34.06Q140.30 30.95 139.25 29.39Q138.20 27.83 135.95 27.83Q133.45 27.83 131.97 29.46Q130.49 31.09 130.49 34.20L130.49 49.00ZM163.57 49.57Q159.74 49.57 156.92 47.92Q154.09 46.27 152.56 43.25Q151.03 40.24 151.03 36.21Q151.03 32.19 152.56 29.20Q154.09 26.21 156.89 24.53Q159.70 22.85 163.43 22.85Q167.07 22.85 169.82 24.48Q172.58 26.11 174.06 29.17Q175.55 32.24 175.55 36.55L175.55 37.94L157.40 37.94Q157.59 41.29 159.24 42.99Q160.89 44.69 163.62 44.69Q165.68 44.69 167.05 43.76Q168.41 42.82 168.94 41.15L175.21 41.53Q174.16 45.26 171.07 47.42Q167.98 49.57 163.57 49.57ZM157.40 33.82L169.23 33.82Q169.03 30.71 167.45 29.20Q165.87 27.69 163.43 27.69Q160.99 27.69 159.38 29.27Q157.78 30.85 157.40 33.82ZM186.70 49.00Q183.93 49.00 182.25 47.56Q180.58 46.13 180.58 42.97L180.58 15.00L186.70 15.00L186.70 42.34Q186.70 43.30 187.21 43.78Q187.71 44.26 188.62 44.26L190.49 44.26L190.49 49.00ZM200.44 49.00Q197.66 49.00 195.99 47.56Q194.31 46.13 194.31 42.97L194.31 15.00L200.44 15.00L200.44 42.34Q200.44 43.30 200.94 43.78Q201.44 44.26 202.35 44.26L204.22 44.26L204.22 49.00ZM208.63 49.00L208.63 15.00L215.91 15.00L230.56 40.57L230.56 15.00L236.79 15.00L236.79 49.00L229.32 49.00L214.86 24.15L214.86 49.00ZM254.59 49.57Q250.81 49.57 247.96 47.92Q245.11 46.27 243.55 43.25Q242.00 40.24 242.00 36.21Q242.00 32.14 243.55 29.15Q245.11 26.16 247.96 24.51Q250.81 22.85 254.59 22.85Q258.37 22.85 261.20 24.51Q264.02 26.16 265.58 29.15Q267.14 32.14 267.14 36.21Q267.14 40.24 265.58 43.25Q264.02 46.27 261.20 47.92Q258.37 49.57 254.59 49.57ZM254.59 44.59Q257.56 44.59 259.16 42.39Q260.77 40.19 260.77 36.21Q260.77 32.29 259.16 30.06Q257.56 27.83 254.59 27.83Q251.62 27.83 249.99 30.06Q248.37 32.29 248.37 36.21Q248.37 40.19 249.99 42.39Q251.62 44.59 254.59 44.59ZM280.97 49.57Q277.71 49.57 275.34 47.95Q272.97 46.32 271.68 43.30Q270.39 40.28 270.39 36.21Q270.39 32.14 271.68 29.13Q272.97 26.11 275.37 24.48Q277.76 22.85 280.97 22.85Q283.65 22.85 285.69 23.95Q287.72 25.06 288.78 27.07L288.78 15.00L294.91 15.00L294.91 49.00L289.06 49.00L288.92 45.22Q287.87 47.28 285.76 48.43Q283.65 49.57 280.97 49.57ZM282.84 44.59Q284.75 44.59 286.07 43.64Q287.39 42.68 288.08 40.79Q288.78 38.90 288.78 36.21Q288.78 33.48 288.08 31.62Q287.39 29.75 286.07 28.79Q284.75 27.83 282.84 27.83Q280.06 27.83 278.41 30.06Q276.76 32.29 276.76 36.21Q276.76 40.05 278.41 42.32Q280.06 44.59 282.84 44.59Z"/></svg><p>O aviso discreto dos seus agentes de código.</p><p>Feito pela DevTech.</p></div>
-<ul><li><b>Produto</b></li><li><a href="./#chama">Como ele chama</a></li><li><a href="./#juntos">Todos os agentes</a></li><li><a href="./#celular">No celular</a></li></ul>
-<ul><li><b>Saiba mais</b></li><li><a href="./#preco">Preço</a></li><li><a href="./#duvidas">Dúvidas</a></li><li><a href="./#lista">Lista de espera</a></li></ul>
+<body id="top"><header class="top tone-light"><div class="wrap"><a class="brand" href="./#top" aria-label="ShellNod, início"><svg xmlns="http://www.w3.org/2000/svg" width="298.27" height="64" viewBox="0 0 298.27 64" role="img" aria-label="ShellNod"><svg x="-.988" y=".333" width="79.2" height="63.36" color="#16181D" class="logo-symbol shell-symbol" data-cycle="T" viewBox="4 8 60 48" aria-hidden="true"><g class="icon-motion__chevron"><path d="M10 13l19 19-19 19" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></g><g class="brand-symbol__wave "><circle cx="50" cy="32" r="24" fill="none" stroke="currentColor" stroke-width="8"/></g><g class="brand-symbol__wave late"><circle cx="50" cy="32" r="24" fill="none" stroke="currentColor" stroke-width="8"/></g><g class="icon-motion__agent-1"><circle cx="50" cy="32" r="8" fill="currentColor"/></g><g class="icon-motion__agent-2"><circle cx="50" cy="32" r="8" fill="currentColor"/></g><g class="icon-motion__agent-3"><circle cx="50" cy="32" r="8" fill="currentColor"/></g><g class="brand-symbol__floor"><rect x="38" y="51" width="24" height="7" rx="3.5" fill="currentColor"/></g></svg><path fill="#0B0C0F" d="M105.26 49.77Q101.05 49.77 97.98 48.28Q94.92 46.80 93.17 44.14Q91.42 41.48 91.14 37.94L97.46 37.55Q97.74 39.76 98.73 41.29Q99.71 42.82 101.36 43.61Q103.01 44.40 105.36 44.40Q107.37 44.40 108.78 43.90Q110.20 43.40 110.94 42.42Q111.68 41.43 111.68 40.00Q111.68 38.70 111.06 37.67Q110.43 36.65 108.66 35.81Q106.89 34.97 103.40 34.15Q99.18 33.20 96.64 31.98Q94.10 30.75 92.96 28.91Q91.81 27.07 91.81 24.29Q91.81 21.32 93.29 19.05Q94.78 16.77 97.50 15.50Q100.23 14.23 104.07 14.23Q108.14 14.23 110.96 15.69Q113.79 17.15 115.41 19.69Q117.04 22.23 117.43 25.54L111.15 25.82Q110.91 23.95 110.03 22.57Q109.14 21.18 107.63 20.39Q106.12 19.60 103.97 19.60Q101.29 19.60 99.73 20.82Q98.18 22.04 98.18 24.05Q98.18 25.44 98.82 26.35Q99.47 27.26 101.14 27.91Q102.82 28.55 105.84 29.27Q110.39 30.23 113.07 31.71Q115.75 33.20 116.90 35.16Q118.05 37.12 118.05 39.66Q118.05 42.77 116.47 45.05Q114.89 47.32 112.01 48.55Q109.14 49.77 105.26 49.77ZM124.36 49.00L124.36 15.00L130.49 15.00L130.49 29.27L129.72 29.27Q130.10 27.07 131.25 25.65Q132.40 24.24 134.08 23.55Q135.75 22.85 137.76 22.85Q140.59 22.85 142.53 24.07Q144.47 25.30 145.45 27.50Q146.43 29.70 146.43 32.57L146.43 49.00L140.30 49.00L140.30 34.06Q140.30 30.95 139.25 29.39Q138.20 27.83 135.95 27.83Q133.45 27.83 131.97 29.46Q130.49 31.09 130.49 34.20L130.49 49.00ZM163.57 49.57Q159.74 49.57 156.92 47.92Q154.09 46.27 152.56 43.25Q151.03 40.24 151.03 36.21Q151.03 32.19 152.56 29.20Q154.09 26.21 156.89 24.53Q159.70 22.85 163.43 22.85Q167.07 22.85 169.82 24.48Q172.58 26.11 174.06 29.17Q175.55 32.24 175.55 36.55L175.55 37.94L157.40 37.94Q157.59 41.29 159.24 42.99Q160.89 44.69 163.62 44.69Q165.68 44.69 167.05 43.76Q168.41 42.82 168.94 41.15L175.21 41.53Q174.16 45.26 171.07 47.42Q167.98 49.57 163.57 49.57ZM157.40 33.82L169.23 33.82Q169.03 30.71 167.45 29.20Q165.87 27.69 163.43 27.69Q160.99 27.69 159.38 29.27Q157.78 30.85 157.40 33.82ZM186.70 49.00Q183.93 49.00 182.25 47.56Q180.58 46.13 180.58 42.97L180.58 15.00L186.70 15.00L186.70 42.34Q186.70 43.30 187.21 43.78Q187.71 44.26 188.62 44.26L190.49 44.26L190.49 49.00ZM200.44 49.00Q197.66 49.00 195.99 47.56Q194.31 46.13 194.31 42.97L194.31 15.00L200.44 15.00L200.44 42.34Q200.44 43.30 200.94 43.78Q201.44 44.26 202.35 44.26L204.22 44.26L204.22 49.00ZM208.63 49.00L208.63 15.00L215.91 15.00L230.56 40.57L230.56 15.00L236.79 15.00L236.79 49.00L229.32 49.00L214.86 24.15L214.86 49.00ZM254.59 49.57Q250.81 49.57 247.96 47.92Q245.11 46.27 243.55 43.25Q242.00 40.24 242.00 36.21Q242.00 32.14 243.55 29.15Q245.11 26.16 247.96 24.51Q250.81 22.85 254.59 22.85Q258.37 22.85 261.20 24.51Q264.02 26.16 265.58 29.15Q267.14 32.14 267.14 36.21Q267.14 40.24 265.58 43.25Q264.02 46.27 261.20 47.92Q258.37 49.57 254.59 49.57ZM254.59 44.59Q257.56 44.59 259.16 42.39Q260.77 40.19 260.77 36.21Q260.77 32.29 259.16 30.06Q257.56 27.83 254.59 27.83Q251.62 27.83 249.99 30.06Q248.37 32.29 248.37 36.21Q248.37 40.19 249.99 42.39Q251.62 44.59 254.59 44.59ZM280.97 49.57Q277.71 49.57 275.34 47.95Q272.97 46.32 271.68 43.30Q270.39 40.28 270.39 36.21Q270.39 32.14 271.68 29.13Q272.97 26.11 275.37 24.48Q277.76 22.85 280.97 22.85Q283.65 22.85 285.69 23.95Q287.72 25.06 288.78 27.07L288.78 15.00L294.91 15.00L294.91 49.00L289.06 49.00L288.92 45.22Q287.87 47.28 285.76 48.43Q283.65 49.57 280.97 49.57ZM282.84 44.59Q284.75 44.59 286.07 43.64Q287.39 42.68 288.08 40.79Q288.78 38.90 288.78 36.21Q288.78 33.48 288.08 31.62Q287.39 29.75 286.07 28.79Q284.75 27.83 282.84 27.83Q280.06 27.83 278.41 30.06Q276.76 32.29 276.76 36.21Q276.76 40.05 278.41 42.32Q280.06 44.59 282.84 44.59Z"/></svg></a><nav aria-label="Seções"><a href="./#chama">Como ele chama</a><a href="./#juntos">Todos juntos</a><a href="./#nada-se-perde">Nada se perde</a><a href="./#celular">No celular</a><a href="./#preco">Preço</a><a href="./#duvidas">Dúvidas</a></nav><a class="cta" data-cta="primary" href="./#lista">Quero ser avisado</a><details class="menu"><summary aria-label="Abrir o menu"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></summary><div><a href="./#chama">Como ele chama</a><a href="./#juntos">Todos juntos</a><a href="./#nada-se-perde">Nada se perde</a><a href="./#celular">No celular</a><a href="./#preco">Preço</a><a href="./#duvidas">Dúvidas</a></div></details></div></header><main class="tone-white"><div class="wrap legal"><h1>Política de privacidade</h1><p>Vale desde 25 de dezembro de 2026.</p><h2>Quem cuida dos seus dados</h2><p>Danilo Pontes, responsável pela DevTech, que faz o ShellNod. Para qualquer assunto desta página, escreva para <a href="mailto:devtech.suport@gmail.com">devtech.suport@gmail.com</a>.</p><h2>O que guardamos</h2><ul><li><b>Seu e-mail</b>, quando você entra na lista de espera.</li><li><b>De qual divulgação você veio</b>, se o link que você abriu tiver essa marcação.</li><li><b>A data</b> em que você entrou.</li></ul><p>Não pedimos nome, telefone nem documento.</p><h2>Para que usamos</h2><p>Só para avisar sobre o lançamento do ShellNod e saber qual divulgação funcionou. Fazemos isso porque você pediu para entrar na lista. Se não quiser deixar o e-mail, nada muda: o site continua aberto, você só não recebe o aviso.</p><h2>Quanto tempo fica guardado</h2><p>Até 12 meses depois da data em que você entrou, ou até você pedir para sair, o que vier primeiro. Depois disso, apagamos.</p><h2>Com quem compartilhamos</h2><p>Não vendemos nem emprestamos seu e-mail. Ele passa só pelos serviços que contratamos para hospedar o site, guardar a lista e enviar o aviso, que usam os dados apenas para isso. Esses serviços podem ficar fora do Brasil e registrar dados técnicos, como o endereço IP, por segurança.</p><h2>Cookies e rastreamento</h2><p>Este site não usa cookies, anúncios nem ferramentas que acompanham você por outros sites. Se um dia usar, pediremos sua permissão antes.</p><h2>Seus direitos</h2><p>A Lei Geral de Proteção de Dados (art. 18) garante que você pode, de graça e a qualquer momento:</p><ul><li>confirmar se temos dados seus e receber uma cópia;</li><li>corrigir o que estiver errado;</li><li>pedir para bloquear, anonimizar ou apagar;</li><li>levar seus dados para outro serviço;</li><li>saber com quem compartilhamos;</li><li>saber o que acontece se não der a permissão;</li><li>retirar a permissão e sair da lista.</li></ul><p>É só escrever para <a href="mailto:devtech.suport@gmail.com">devtech.suport@gmail.com</a>. Se a resposta não resolver, você pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD).</p><h2>E o aplicativo?</h2><p>Esta página vale para o site e a lista de espera. O aplicativo terá a própria política, publicada antes de o download abrir.</p><h2>Mudanças</h2><p>Se algo aqui mudar, trocamos a data no começo da página. Se a mudança for importante, avisamos por e-mail quem está na lista.</p></div></main><footer class="foot tone-dark"><div class="wrap"><div class="cols"><div><svg xmlns="http://www.w3.org/2000/svg" width="298.27" height="64" viewBox="0 0 298.27 64" role="img" aria-label="ShellNod"><svg x="-.988" y=".333" width="79.2" height="63.36" color="#FFB224" class="logo-symbol shell-symbol" data-cycle="T" viewBox="4 8 60 48" aria-hidden="true"><g class="icon-motion__chevron"><path d="M10 13l19 19-19 19" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></g><g class="brand-symbol__wave "><circle cx="50" cy="32" r="24" fill="none" stroke="currentColor" stroke-width="8"/></g><g class="brand-symbol__wave late"><circle cx="50" cy="32" r="24" fill="none" stroke="currentColor" stroke-width="8"/></g><g class="icon-motion__agent-1"><circle cx="50" cy="32" r="8" fill="currentColor"/></g><g class="icon-motion__agent-2"><circle cx="50" cy="32" r="8" fill="currentColor"/></g><g class="icon-motion__agent-3"><circle cx="50" cy="32" r="8" fill="currentColor"/></g><g class="brand-symbol__floor"><rect x="38" y="51" width="24" height="7" rx="3.5" fill="currentColor"/></g></svg><path fill="#F7F8FA" d="M105.26 49.77Q101.05 49.77 97.98 48.28Q94.92 46.80 93.17 44.14Q91.42 41.48 91.14 37.94L97.46 37.55Q97.74 39.76 98.73 41.29Q99.71 42.82 101.36 43.61Q103.01 44.40 105.36 44.40Q107.37 44.40 108.78 43.90Q110.20 43.40 110.94 42.42Q111.68 41.43 111.68 40.00Q111.68 38.70 111.06 37.67Q110.43 36.65 108.66 35.81Q106.89 34.97 103.40 34.15Q99.18 33.20 96.64 31.98Q94.10 30.75 92.96 28.91Q91.81 27.07 91.81 24.29Q91.81 21.32 93.29 19.05Q94.78 16.77 97.50 15.50Q100.23 14.23 104.07 14.23Q108.14 14.23 110.96 15.69Q113.79 17.15 115.41 19.69Q117.04 22.23 117.43 25.54L111.15 25.82Q110.91 23.95 110.03 22.57Q109.14 21.18 107.63 20.39Q106.12 19.60 103.97 19.60Q101.29 19.60 99.73 20.82Q98.18 22.04 98.18 24.05Q98.18 25.44 98.82 26.35Q99.47 27.26 101.14 27.91Q102.82 28.55 105.84 29.27Q110.39 30.23 113.07 31.71Q115.75 33.20 116.90 35.16Q118.05 37.12 118.05 39.66Q118.05 42.77 116.47 45.05Q114.89 47.32 112.01 48.55Q109.14 49.77 105.26 49.77ZM124.36 49.00L124.36 15.00L130.49 15.00L130.49 29.27L129.72 29.27Q130.10 27.07 131.25 25.65Q132.40 24.24 134.08 23.55Q135.75 22.85 137.76 22.85Q140.59 22.85 142.53 24.07Q144.47 25.30 145.45 27.50Q146.43 29.70 146.43 32.57L146.43 49.00L140.30 49.00L140.30 34.06Q140.30 30.95 139.25 29.39Q138.20 27.83 135.95 27.83Q133.45 27.83 131.97 29.46Q130.49 31.09 130.49 34.20L130.49 49.00ZM163.57 49.57Q159.74 49.57 156.92 47.92Q154.09 46.27 152.56 43.25Q151.03 40.24 151.03 36.21Q151.03 32.19 152.56 29.20Q154.09 26.21 156.89 24.53Q159.70 22.85 163.43 22.85Q167.07 22.85 169.82 24.48Q172.58 26.11 174.06 29.17Q175.55 32.24 175.55 36.55L175.55 37.94L157.40 37.94Q157.59 41.29 159.24 42.99Q160.89 44.69 163.62 44.69Q165.68 44.69 167.05 43.76Q168.41 42.82 168.94 41.15L175.21 41.53Q174.16 45.26 171.07 47.42Q167.98 49.57 163.57 49.57ZM157.40 33.82L169.23 33.82Q169.03 30.71 167.45 29.20Q165.87 27.69 163.43 27.69Q160.99 27.69 159.38 29.27Q157.78 30.85 157.40 33.82ZM186.70 49.00Q183.93 49.00 182.25 47.56Q180.58 46.13 180.58 42.97L180.58 15.00L186.70 15.00L186.70 42.34Q186.70 43.30 187.21 43.78Q187.71 44.26 188.62 44.26L190.49 44.26L190.49 49.00ZM200.44 49.00Q197.66 49.00 195.99 47.56Q194.31 46.13 194.31 42.97L194.31 15.00L200.44 15.00L200.44 42.34Q200.44 43.30 200.94 43.78Q201.44 44.26 202.35 44.26L204.22 44.26L204.22 49.00ZM208.63 49.00L208.63 15.00L215.91 15.00L230.56 40.57L230.56 15.00L236.79 15.00L236.79 49.00L229.32 49.00L214.86 24.15L214.86 49.00ZM254.59 49.57Q250.81 49.57 247.96 47.92Q245.11 46.27 243.55 43.25Q242.00 40.24 242.00 36.21Q242.00 32.14 243.55 29.15Q245.11 26.16 247.96 24.51Q250.81 22.85 254.59 22.85Q258.37 22.85 261.20 24.51Q264.02 26.16 265.58 29.15Q267.14 32.14 267.14 36.21Q267.14 40.24 265.58 43.25Q264.02 46.27 261.20 47.92Q258.37 49.57 254.59 49.57ZM254.59 44.59Q257.56 44.59 259.16 42.39Q260.77 40.19 260.77 36.21Q260.77 32.29 259.16 30.06Q257.56 27.83 254.59 27.83Q251.62 27.83 249.99 30.06Q248.37 32.29 248.37 36.21Q248.37 40.19 249.99 42.39Q251.62 44.59 254.59 44.59ZM280.97 49.57Q277.71 49.57 275.34 47.95Q272.97 46.32 271.68 43.30Q270.39 40.28 270.39 36.21Q270.39 32.14 271.68 29.13Q272.97 26.11 275.37 24.48Q277.76 22.85 280.97 22.85Q283.65 22.85 285.69 23.95Q287.72 25.06 288.78 27.07L288.78 15.00L294.91 15.00L294.91 49.00L289.06 49.00L288.92 45.22Q287.87 47.28 285.76 48.43Q283.65 49.57 280.97 49.57ZM282.84 44.59Q284.75 44.59 286.07 43.64Q287.39 42.68 288.08 40.79Q288.78 38.90 288.78 36.21Q288.78 33.48 288.08 31.62Q287.39 29.75 286.07 28.79Q284.75 27.83 282.84 27.83Q280.06 27.83 278.41 30.06Q276.76 32.29 276.76 36.21Q276.76 40.05 278.41 42.32Q280.06 44.59 282.84 44.59Z"/></svg><p>O aviso discreto dos seus agentes de código.</p><p>Feito pela DevTech.</p></div>
+<ul><li><b>Produto</b></li><li><a href="./#chama">Como ele chama</a></li><li><a href="./#juntos">Todos juntos</a></li><li><a href="./#nada-se-perde">Nada se perde</a></li></ul>
+<ul><li><b>Saiba mais</b></li><li><a href="./#celular">No celular</a></li><li><a href="./#preco">Preço</a></li><li><a href="./#duvidas">Dúvidas</a></li><li><a href="./#lista">Lista de espera</a></li></ul>
 <ul><li><b>Contato</b></li><li><a href="mailto:devtech.suport@gmail.com">devtech.suport@gmail.com</a></li><li><a href="privacidade.html">Política de privacidade</a></li></ul></div>
 <p class="fine">Claude Code, Codex e OpenCode são marcas de seus donos. O ShellNod não é ligado a eles.</p></div></footer>
-</body></html>
+<script>// Movimento da página: entrada ao rolar, abas, capítulos com a tela presa e o símbolo. Sem JavaScript tudo aparece.
+// Os roteiros das cenas são do scene-player.js.
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches
+const all = (selector, root = document) => [...root.querySelectorAll(selector)]
+
+// Entrada: irmãos chegam um depois do outro, uma vez só. No fim o atributo sai, para o mouse ter a transição do cartão.
+const enter = el => {
+  if (el.hasAttribute('data-draw')) el.classList.add('drawn')
+  if (!el.hasAttribute('data-reveal')) return
+  const order = all(':scope > [data-reveal], :scope > [data-came]', el.parentElement).indexOf(el)
+  const delay = Math.min(2, Math.max(0, order)) * 70
+  el.style.transitionDelay = `${delay}ms`
+  el.classList.add('in')
+  setTimeout(() => { el.removeAttribute('data-reveal'); el.setAttribute('data-came', ''); el.classList.remove('in'); el.style.transitionDelay = '' }, delay + 500)
+}
+const eye = new IntersectionObserver(seen => { for (const s of seen) if (s.isIntersecting) { eye.unobserve(s.target); enter(s.target) } }, { threshold: 0.12 })
+for (const el of all('[data-reveal],[data-draw]')) eye.observe(el)
+
+const come = el => { if (!calm) el.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 280, easing: 'cubic-bezier(.22,1,.36,1)' }) }
+
+// Abas: clique e setas do teclado.
+function startTabs(list, onSelect) {
+  const buttons = all('[role=tab]', list)
+  const panelOf = b => document.getElementById(b.getAttribute('aria-controls'))
+  const select = (button, isUser) => {
+    for (const b of buttons) { const on = b === button; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; panelOf(b).hidden = !on }
+    if (isUser) come(panelOf(button))
+    onSelect?.(button)
+  }
+  for (const b of buttons) b.addEventListener('click', () => select(b, true))
+  list.addEventListener('keydown', e => {
+    const move = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]
+    if (!move) return
+    e.preventDefault()
+    const next = buttons[(buttons.indexOf(document.activeElement) + move + buttons.length) % buttons.length]
+    next.focus()
+    select(next, true)
+  })
+  select(buttons[0], false)
+}
+for (const list of all('[data-tabs]')) startTabs(list)
+
+// Capítulos. No computador a tela fica presa ao lado e troca conforme o texto passa; no celular os capítulos viram abas,
+// para a página não ter uma tela inteira por capítulo.
+for (const story of all('[data-story]')) {
+  const wide = matchMedia('(min-width: 1000px)')
+  const chapters = all('.chapter', story), stage = story.querySelector('.stage'), list = story.querySelector('.chapter-tabs')
+  const figures = chapters.map(c => c.querySelector('.shot'))
+  let active = -1, hasTabs = false
+  const show = index => {
+    if (index === active) return
+    active = index
+    chapters.forEach((c, i) => c.classList.toggle('is-active', i === index))
+    figures.forEach((f, i) => { f.hidden = i !== index })
+    come(figures[index])
+  }
+  const watch = new IntersectionObserver(seen => { for (const s of seen) if (s.isIntersecting) show(chapters.indexOf(s.target)) }, { rootMargin: '-48% 0px -48% 0px' })
+  const lay = () => {
+    active = -1
+    watch.disconnect()
+    if (wide.matches) {
+      figures.forEach(f => stage.append(f))
+      chapters.forEach(c => { c.hidden = false; c.removeAttribute('role'); watch.observe(c) })
+      show(0)
+    } else {
+      figures.forEach((f, i) => { f.hidden = false; chapters[i].append(f) })
+      chapters.forEach(c => c.setAttribute('role', 'tabpanel'))
+      if (hasTabs) list.querySelector('[role=tab]').click()
+      else { hasTabs = true; startTabs(list) }
+    }
+  }
+  wide.addEventListener('change', lay)
+  lay()
+}
+
+// "Reduzir movimento": cada cena para no momento que ela conta (a pergunta na tela), em vez de no fim vazio.
+if (calm) for (const script of all('script[data-still]')) script.textContent = script.dataset.still
+
+// Menu do celular: fecha ao escolher.
+const menu = document.querySelector('.menu')
+menu?.addEventListener('click', e => { if (e.target.closest('a')) menu.open = false })
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu?.open) { menu.open = false; menu.querySelector('summary').focus() } })
+</script><script>// O símbolo do ShellNod: quando toca e em que fase está. Vem depois de page.js (usa calm e all).
+/* cópia de shellnod-desktop/src/symbol-motion.js: não mexa aqui, traga o arquivo de lá */
+;
+// Motor do movimento do símbolo do ShellNod (25/12/2026, opção "B · Junta e toca" escolhida pelo Danilo). Um ciclo só conta tudo:
+//   T alguém trabalha (as três bolinhas andam e juntam) · E alguém espera você (duas ondas) · F terminou e você não viu (um pulo)
+// As letras se somam: "TEF" anda, junta, toca, pula e recomeça. A mesma peça roda na Ilha e no site (shellnod-site,
+// landing/source/shell-symbol.js traz uma cópia deste arquivo): mudou aqui, copie lá.
+// Só transform e opacidade; quem liga cada símbolo da tela é brand-symbol.js.
+(root => {
+  const LAP = 2400, JOINED = 2064, HOP = 800, SETTLE = 260;
+  const pose = (x = 0, y = 0, sx = 1, sy = sx, opacity = 1) => ({ transform: `translate(${x}px, ${y}px) scale(${sx}, ${sy})`, opacity });
+  const REST = pose(), HIDDEN = pose(0, 0, 1, 1, 0), OUT = [-19, 0, 19].map(y => pose(0, y, .62)), AHEAD = [-19, 0, 19].map(y => pose(8, y, .62));
+  const SPLIT = 'cubic-bezier(.4, 0, .2, 1)', JOIN = 'cubic-bezier(.6, 0, .3, 1)', FALL = 'cubic-bezier(.5, 0, .9, .5)', RIPPLE = 'cubic-bezier(0, 0, .2, 1)';
+  // Peças do desenho: [seletor, some quando parado?]
+  const PARTS = { chevron: '.icon-motion__chevron', wave1: '.brand-symbol__wave', wave2: '.brand-symbol__wave.late', dot1: '.icon-motion__agent-1', dot2: '.icon-motion__agent-2', dot3: '.icon-motion__agent-3', floor: '.brand-symbol__floor' };
+  const isHiddenAtRest = part => part.startsWith('wave') || part === 'floor';
+
+  // Quadros: [ms, pose, curva até o próximo]
+  const dots = list => ({ dot1: list, dot2: list, dot3: list });
+  const lap = start => Object.fromEntries([[24, 33, 42], [36, 45, 54], [48, 57, 66]].map(([wait, ahead, back], i) => [`dot${i + 1}`,
+    [[start, REST, SPLIT], [start + 432, OUT[i]], [start + wait * 24, OUT[i]], [start + ahead * 24, AHEAD[i]], [start + back * 24, OUT[i]], [start + 1728, OUT[i], JOIN], [start + JOINED, REST]]]));
+  // O aro é desenhado no tamanho final e nasce em 1/3. Antes a linha tinha espessura fixa (non-scaling-stroke), e cada quadro
+  // refazia o layout.
+  const wave = start => [[start, HIDDEN], [start, pose(0, 0, .3333, .3333, .9), RIPPLE], [start + 1320, pose(0, 0, 1, 1, 0)]];
+  const CALL = { ...dots([[0, REST], [240, pose(0, 0, 1.25)], [576, REST]]), wave1: wave(0), wave2: wave(450) };
+  const hop = start => dots([[start, REST], [start + 130, pose(0, 2, 1.12, .84)], [start + 400, pose(0, -17, .96, 1.06), FALL], [start + 650, pose(0, 2, 1.15, .8)], [start + HOP, REST]]);
+  const JUMP = dots([[0, REST], [160, REST], [320, pose(0, 3, 1.15, .8)], [720, pose(0, -22, .95, 1.08), FALL], [1120, pose(0, 3, 1.2, .75)], [1360, pose(0, -6)], [1600, REST]]);
+  const nudge = start => ({ chevron: [[start, REST], [start + 110, pose(4)], [start + 330, REST]] });
+  const merge = (...parts) => { const all = {}; for (const part of parts) for (const [name, list] of Object.entries(part)) (all[name] ||= []).push(...list); return all; };
+
+  // hop/hopMs: onde o pulo começa e quanto dura. lap: onde as bolinhas voltam a andar. pause: parado depois do pulo, sem animação ligada.
+  const MOTIONS = {
+    T: { ms: LAP, parts: merge(lap(0), { chevron: [[1920, REST], [2112, pose(4)], [2352, REST]] }) },
+    E: { ms: LAP, parts: CALL },
+    F: { ms: 1600, pause: 4400, hop: 0, hopMs: 1600, parts: JUMP },
+    TE: { ms: 1800 + JOINED, lap: 1800, parts: merge(nudge(0), CALL, lap(1800)) },
+    TF: { ms: 1000 + JOINED, hop: 0, hopMs: HOP, lap: 1000, parts: merge(nudge(0), hop(0), lap(1000)) },
+    EF: { ms: 3000, hop: 1400, hopMs: HOP, parts: merge(CALL, hop(1400)) },
+    TEF: { ms: 2260 + JOINED, hop: 1400, hopMs: HOP, lap: 2260, parts: merge(nudge(0), CALL, hop(1400), lap(2260)) },
+  };
+  for (const motion of Object.values(MOTIONS)) motion.frames = Object.fromEntries(Object.entries(motion.parts).map(([part, list]) => {
+    const edge = isHiddenAtRest(part) ? HIDDEN : REST, full = [...list];
+    if (full[0][0] > 0) full.unshift([0, edge]); if (full.at(-1)[0] < motion.ms) full.push([motion.ms, edge]);
+    return [part, full.map(([at, frame, easing = 'ease']) => ({ ...frame, offset: at / motion.ms, easing }))];
+  }));
+
+  // "Reduzir movimento": desenho parado, e as marcas também se somam. Três pontos = trabalhando; aro = espera; traço = terminou.
+  function stillOf(key) {
+    const T = key.includes('T'), E = key.includes('E'), F = key.includes('F'), lift = F ? -8 : 0, still = {};
+    if (T) for (const i of [0, 1, 2]) still[`dot${i + 1}`] = F ? pose(0, lift + (i - 1) * 16, .52) : OUT[i];
+    else if (E || F) Object.assign(still, dots(pose(0, lift, E ? .62 : 1)));
+    if (E) still.wave1 = pose(0, lift, T ? (F ? .38 : .45) : .5);
+    if (F) still.floor = REST;
+    return still;
+  }
+
+  // Um relógio para todos os símbolos de uma tela. Trocou o estado no meio do movimento: tudo volta ao lugar em 260 ms, de onde
+  // está, e o novo começa dali (sem salto).
+  function createMotion({ isReduced = () => false } = {}) {
+    const symbols = new Map(); // desenho -> animações dele
+    let target = '', current = null, last = '', wantsJump = false, isStopped = false, hopTimer = 0, pauseTimer = 0;
+    const elapsed = () => performance.now() - current.origin;
+    const partOf = (symbol, part) => symbol.querySelector(PARTS[part]);
+    const cancel = symbol => { for (const animation of symbols.get(symbol) || []) animation.cancel(); };
+
+    function mount(symbol) {
+      cancel(symbol); const animations = [], still = isReduced() ? stillOf(target) : {}, isMoving = !isReduced() && current?.frames;
+      for (const part of Object.keys(PARTS)) {
+        const el = partOf(symbol, part); if (!el) continue;
+        el.style.transform = still[part]?.transform || ''; el.style.opacity = still[part] ? '1' : '';
+        if (!isMoving || !current.frames[part]) continue;
+        const animation = el.animate(current.frames[part], { duration: current.ms, iterations: current.isOnce ? 1 : Infinity, fill: 'both' });
+        animation.currentTime = elapsed(); animations.push(animation);
+      }
+      symbols.set(symbol, animations);
+    }
+    const mountAll = () => { for (const symbol of symbols.keys()) mount(symbol); };
+    function play(kind, frames, ms, { isOnce = false, at = 0, then } = {}) {
+      clearTimeout(pauseTimer); clearTimeout(hopTimer);
+      current = { kind, frames, ms, isOnce, origin: performance.now() - at }; mountAll();
+      if (then) pauseTimer = setTimeout(then, ms - at);
+    }
+    function halt() { clearTimeout(pauseTimer); clearTimeout(hopTimer); current = null; mountAll(); }
+    const rest = () => play('pause', null, MOTIONS.F.pause, { isOnce: true, then: () => start('F') });
+    function start(kind, at = 0) {
+      const { frames, ms, pause } = MOTIONS[kind];
+      play(kind, frames, ms, { at, isOnce: Boolean(pause), then: pause && (() => (target === 'F' ? rest() : begin())) });
+    }
+    function begin() {
+      const before = last, isJump = wantsJump, isNewQuestion = target.includes('E') && !before.includes('E'); last = ''; wantsJump = false;
+      // Quem já foi visto na hora em que terminou (a tela aberta era a dele) ainda ganha um pulo, uma vez.
+      const kind = isJump && !isNewQuestion && !target.includes('F') ? MOTIONS[`${target}F`] && `${target}F` : target, motion = MOTIONS[kind];
+      if (!motion) { halt(); return; }
+      if (kind === 'F' && before && !isJump) { rest(); return; }
+      start(kind, isNewQuestion ? 0 : isJump ? motion.hop : motion.lap ?? 0);
+      if (kind !== target) change();
+    }
+    function change() {
+      if (isStopped) return;
+      if (isReduced()) { wantsJump = false; halt(); return; }
+      const kind = current?.kind || '';
+      if (kind === 'settle') return; // começa o que valer quando acabar
+      if (!kind || kind === 'pause') { if (kind && target === 'F' && !wantsJump) return; last = kind && 'F'; begin(); return; }
+      const motion = MOTIONS[kind], spent = elapsed() % motion.ms - motion.hop, isHopping = spent >= 0 && spent < motion.hopMs;
+      if (isHopping) wantsJump = false;
+      if (kind === target && !wantsJump) { clearTimeout(hopTimer); return; }
+      // Só foi visto: o pulo que está no ar termina antes de sair do ciclo.
+      if (isHopping && kind.replace('F', '') === target) { clearTimeout(hopTimer); hopTimer = setTimeout(change, motion.hopMs - spent); return; }
+      last = kind;
+      const model = [...symbols.keys()].find(symbol => symbols.get(symbol).length); if (!model) { begin(); return; }
+      const frames = {};
+      for (const part of Object.keys(PARTS)) {
+        const { transform, opacity } = getComputedStyle(partOf(model, part)), from = transform === 'none' ? 'matrix(1, 0, 0, 1, 0, 0)' : transform;
+        frames[part] = [{ transform: from, opacity, easing: SPLIT }, isHiddenAtRest(part) ? { transform: from, opacity: 0 } : { transform: 'matrix(1, 0, 0, 1, 0, 0)', opacity: 1 }];
+      }
+      play('settle', frames, SETTLE, { isOnce: true, then: begin });
+    }
+    return {
+      add: mount, has: symbol => symbols.has(symbol),
+      remove(symbol) { cancel(symbol); symbols.delete(symbol); },
+      // key: '' ou as letras do que acontece; hasFinished: um terminou agora, pula já.
+      show(key, hasFinished = false) { target = key; if (hasFinished) wantsJump = true; change(); },
+      // Tela escondida: nenhuma animação nem relógio. Ao voltar, começa do que vale agora.
+      stop() { isStopped = true; wantsJump = false; last = ''; halt(); },
+      resume() { if (!isStopped) return; isStopped = false; wantsJump = false; change(); },
+      refresh() { halt(); last = ''; change(); },
+      get playing() { return current?.kind || ''; },
+    };
+  }
+  root.SymbolMotion = { MOTIONS, stillOf, createMotion };
+})(typeof window === 'undefined' ? globalThis : window);
+/* fim da cópia */
+
+// Estado vivo das cenas. O símbolo do ShellNod segue os agentes com a regra do app: alguém trabalha, as três bolinhas andam;
+// alguém espera, o ponto toca; alguém terminou, ele pula. As três coisas se somam num ciclo só.
+function followStates(scene) {
+  const motion = window.SymbolMotion.createMotion({ isReduced: () => calm })
+  let marks = [], before = new Map()
+  const read = () => {
+    const main = all('.capsule .av, .bar .av', scene)
+    const rings = main.length ? main : all('.av', scene).filter(ring => !ring.closest('[hidden]'))
+    const has = state => rings.some(ring => ring.dataset.st === state)
+    const hasFinished = rings.some(ring => ring.dataset.st === 'done' && before.has(ring) && before.get(ring) !== 'done')
+    before = new Map(rings.map(ring => [ring, ring.dataset.st]))
+    motion.show((has('work') ? 'T' : '') + (has('wait') ? 'E' : '') + (has('done') ? 'F' : ''), hasFinished)
+  }
+  // A cena que recomeça ou volta à vista parte do zero, com os símbolos que estão nela agora.
+  const restart = () => {
+    motion.stop()
+    for (const mark of marks) motion.remove(mark)
+    marks = [...all('.mark', scene)]
+    for (const mark of marks) motion.add(mark)
+    before = new Map(); read()
+    if (!scene.classList.contains('asleep')) motion.resume()
+  }
+  new MutationObserver(changes => { if (changes.some(c => c.target === scene && c.type === 'childList' && [...c.addedNodes].some(n => n.nodeType === 1 && !n.matches('.scene-cursor, .scene-ripple')))) restart(); else if (changes.some(c => c.type === 'attributes')) read() }).observe(scene, { subtree: true, childList: true, attributes: true, attributeFilter: ['data-st', 'hidden'] })
+  // Os anéis giram juntos, e o que aparece no meio entra na volta dos outros.
+  scene.addEventListener('animationstart', e => {
+    if (e.animationName !== 'state-spin') return
+    for (const animation of e.target.getAnimations({ subtree: true })) if (animation.animationName === 'state-spin' && animation.playState === 'running') animation.startTime = 0
+  })
+  new IntersectionObserver(records => {
+    const isAway = !records.at(-1).isIntersecting // podem chegar vários de uma vez; vale o último
+    if (isAway === scene.classList.contains('asleep')) return
+    scene.classList.toggle('asleep', isAway)
+    if (isAway) motion.stop(); else restart()
+  }).observe(scene)
+  scene.classList.add('asleep'); motion.stop()
+}
+for (const scene of all('[data-scene]')) followStates(scene)
+
+// Fora das cenas (topo, abertura, fechamento e rodapé): o mesmo ciclo, repetindo enquanto está à vista.
+for (const mark of all('[data-cycle]')) {
+  const motion = window.SymbolMotion.createMotion({ isReduced: () => calm })
+  motion.add(mark); motion.stop(); motion.show(mark.dataset.cycle)
+  new IntersectionObserver(records => { if (records.at(-1).isIntersecting) motion.resume(); else motion.stop() }).observe(mark)
+}
+</script></body></html>
