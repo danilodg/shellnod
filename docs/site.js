@@ -793,33 +793,41 @@ const isEmail = value => value.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/
 /** De onde a pessoa veio: só as marcações de campanha, cortadas; nada do endereço completo. */
 const sourceOf = search => Object.fromEntries([...new URLSearchParams(search)].filter(([key]) => /^utm_(source|medium|campaign)$/.test(key)).map(([key, value]) => [key, value.slice(0, 80)]))
 
-async function sendEmail({ endpoint, key, email, source, website, fetcher, isLocal }) {
+/** help: o que marcou quem quer ajudar com Mac e iPhone. A lista comum manda só os três campos de sempre. */
+async function sendEmail({ endpoint, key, email, source, website, help, fetcher, isLocal }) {
   if (!endpoint) return isLocal ? 'test' : 'closed'
   try {
-    const response = await fetcher(endpoint, { method: 'POST', headers: { 'content-type': 'application/json', apikey: key }, body: JSON.stringify({ p_email: email, p_source: source, p_website: website }) })
+    const response = await fetcher(endpoint, { method: 'POST', headers: { 'content-type': 'application/json', apikey: key }, body: JSON.stringify({ p_email: email, p_source: source, p_website: website, ...(help && { p_devices: help.devices, p_roles: help.roles }) }) })
     return response.ok ? 'done' : response.status === 400 ? 'invalid' : 'failed'
   } catch { return 'failed' }
 }
 
 const WRONG_EMAIL = 'Confira o e-mail: falta algo, como nome@exemplo.com.'
 
+const CHOICES = [['device', 'Marque o que você usa: Mac, iPhone ou os dois.'], ['role', 'Marque como quer ajudar: testar, programar ou os dois.']]
+
 function startWaitlist(form) {
   const field = form.elements.email, error = form.querySelector('[data-error]'), button = form.querySelector('button')
   const done = form.parentElement.querySelector('[data-done]')
   const contact = form.dataset.contact
+  const isHelp = form.dataset.waitlist === 'help'
+  const chosen = name => [...form.querySelectorAll(`[name=${name}]:checked`)].map(input => input.value)
   let isSending = false
   const showError = text => { error.textContent = text; field.toggleAttribute('aria-invalid', Boolean(text)); if (text) { field.setAttribute('aria-invalid', 'true'); field.focus() } }
+  if (isHelp) form.addEventListener('change', () => { if (!field.hasAttribute('aria-invalid')) error.textContent = '' })
   field.addEventListener('input', () => { if (error.textContent) showError('') })
   form.addEventListener('submit', async event => {
     event.preventDefault()
     if (isSending) return
     const email = field.value.trim()
+    const missing = isHelp && CHOICES.find(([name]) => !chosen(name).length)
+    if (missing) { showError(''); error.textContent = missing[1]; form.querySelector(`[name=${missing[0]}]`).focus(); return }
     if (!isEmail(email)) return showError(email ? WRONG_EMAIL : 'Escreva o seu e-mail.')
     showError('')
     isSending = true
     button.setAttribute('aria-disabled', 'true')
     button.textContent = 'Enviando...'
-    const result = await sendEmail({ endpoint: form.dataset.endpoint, key: form.dataset.key, email, source: sourceOf(location.search), website: form.elements.website.value, fetcher: (...args) => fetch(...args), isLocal: ['localhost', '127.0.0.1'].includes(location.hostname) || location.protocol === 'file:' })
+    const result = await sendEmail({ endpoint: form.dataset.endpoint, key: form.dataset.key, email, source: sourceOf(location.search), website: form.elements.website.value, help: isHelp ? { devices: chosen('device'), roles: chosen('role') } : undefined, fetcher: (...args) => fetch(...args), isLocal: ['localhost', '127.0.0.1'].includes(location.hostname) || location.protocol === 'file:' })
     isSending = false
     button.removeAttribute('aria-disabled')
     button.textContent = button.dataset.label
@@ -836,9 +844,9 @@ function startWaitlist(form) {
 }
 
 if (typeof document !== 'undefined') {
-  const form = document.querySelector('[data-waitlist]')
+  for (const each of document.querySelectorAll('[data-waitlist]')) startWaitlist(each)
+  const form = document.querySelector('#lista [data-waitlist]')
   if (form) {
-    startWaitlist(form)
     for (const link of document.querySelectorAll('a[href="#lista"]')) link.addEventListener('click', () => setTimeout(() => form.elements.email.focus({ preventScroll: true }), 500))
   }
 }
