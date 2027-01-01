@@ -11,6 +11,6 @@
 </div>
 
 O ShellNod fica quieto enquanto o Claude Code, o Codex e o OpenCode trabalham. Se o Claude ou o Codex
-pergunta, você responde dali, no computador ou no celular. Quando qualquer um termina, ele te avisa.
+pergunta, um cartão aparece na sua tela e você responde dali. Quando qualquer um termina, ele te avisa.
 
-Vai ser grátis, para Windows e Linux, com app para Android. Os instaladores vão aparecer aqui quando o app for lançado.
+Vai ser grátis, para Windows e Linux. O app para Android vem depois, em breve. Os instaladores vão aparecer aqui quando o app for lançado.

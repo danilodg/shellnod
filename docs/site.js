@@ -1,9 +1,6 @@
-// Movimento da página: entrada ao rolar, abas, capítulos com a tela presa e o símbolo. Sem JavaScript tudo aparece.
-// Os roteiros das cenas são do scene-player.js.
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches
 const all = (selector, root = document) => [...root.querySelectorAll(selector)]
 
-// Entrada: irmãos chegam um depois do outro, uma vez só. No fim o atributo sai, para o mouse ter a transição do cartão.
 const enter = el => {
   if (el.hasAttribute('data-draw')) el.classList.add('drawn')
   if (!el.hasAttribute('data-reveal')) return
@@ -18,7 +15,6 @@ for (const el of all('[data-reveal],[data-draw]')) eye.observe(el)
 
 const come = el => { if (!calm) el.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 280, easing: 'cubic-bezier(.22,1,.36,1)' }) }
 
-// Abas: clique e setas do teclado.
 function startTabs(list, onSelect) {
   const buttons = all('[role=tab]', list)
   const panelOf = b => document.getElementById(b.getAttribute('aria-controls'))
@@ -40,8 +36,6 @@ function startTabs(list, onSelect) {
 }
 for (const list of all('[data-tabs]')) startTabs(list)
 
-// Capítulos. No computador a tela fica presa ao lado e troca conforme o texto passa; no celular os capítulos viram abas,
-// para a página não ter uma tela inteira por capítulo.
 for (const story of all('[data-story]')) {
   const wide = matchMedia('(min-width: 1000px)')
   const chapters = all('.chapter', story), stage = story.querySelector('.stage'), list = story.querySelector('.chapter-tabs')
@@ -73,39 +67,25 @@ for (const story of all('[data-story]')) {
   lay()
 }
 
-// "Reduzir movimento": cada cena para no momento que ela conta (a pergunta na tela), em vez de no fim vazio.
 if (calm) for (const script of all('script[data-still]')) script.textContent = script.dataset.still
 
-// Menu do celular: fecha ao escolher.
 const menu = document.querySelector('.menu')
 menu?.addEventListener('click', e => { if (e.target.closest('a')) menu.open = false })
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu?.open) { menu.open = false; menu.querySelector('summary').focus() } })
 
 ;
-// O símbolo do ShellNod: quando toca e em que fase está. Vem depois de page.js (usa calm e all).
-/* cópia de shellnod-desktop/src/symbol-motion.js: não mexa aqui, traga o arquivo de lá */
 ;
-// Motor do movimento do símbolo do ShellNod (25/12/2026, opção "B · Junta e toca" escolhida pelo Danilo). Um ciclo só conta tudo:
-//   T alguém trabalha (as três bolinhas andam e juntam) · E alguém espera você (duas ondas) · F terminou e você não viu (um pulo)
-// As letras se somam: "TEF" anda, junta, toca, pula e recomeça. A mesma peça roda na Ilha e no site (shellnod-site,
-// landing/source/shell-symbol.js traz uma cópia deste arquivo): mudou aqui, copie lá. Falta copiar a de 28/12/2026 (aro parado
-// sem cortar as bolinhas): no site ela só muda o desenho de "reduzir movimento", porque lá a pergunta toca sempre.
-// Só transform e opacidade; quem liga cada símbolo da tela é brand-symbol.js.
 (root => {
   const LAP = 2400, JOINED = 2064, HOP = 800, SETTLE = 260;
   const pose = (x = 0, y = 0, sx = 1, sy = sx, opacity = 1) => ({ transform: `translate(${x}px, ${y}px) scale(${sx}, ${sy})`, opacity });
   const REST = pose(), HIDDEN = pose(0, 0, 1, 1, 0), OUT = [-19, 0, 19].map(y => pose(0, y, .62)), AHEAD = [-19, 0, 19].map(y => pose(8, y, .62));
   const SPLIT = 'cubic-bezier(.4, 0, .2, 1)', JOIN = 'cubic-bezier(.6, 0, .3, 1)', FALL = 'cubic-bezier(.5, 0, .9, .5)', RIPPLE = 'cubic-bezier(0, 0, .2, 1)';
-  // Peças do desenho: [seletor, some quando parado?]
   const PARTS = { chevron: '.icon-motion__chevron', wave1: '.brand-symbol__wave', wave2: '.brand-symbol__wave.late', dot1: '.icon-motion__agent-1', dot2: '.icon-motion__agent-2', dot3: '.icon-motion__agent-3', floor: '.brand-symbol__floor' };
   const isHiddenAtRest = part => part.startsWith('wave') || part === 'floor';
 
-  // Quadros: [ms, pose, curva até o próximo]
   const dots = list => ({ dot1: list, dot2: list, dot3: list });
   const lap = start => Object.fromEntries([[24, 33, 42], [36, 45, 54], [48, 57, 66]].map(([wait, ahead, back], i) => [`dot${i + 1}`,
     [[start, REST, SPLIT], [start + 432, OUT[i]], [start + wait * 24, OUT[i]], [start + ahead * 24, AHEAD[i]], [start + back * 24, OUT[i]], [start + 1728, OUT[i], JOIN], [start + JOINED, REST]]]));
-  // O aro é desenhado no tamanho final e nasce em 1/3. Antes a linha tinha espessura fixa (non-scaling-stroke), e cada quadro
-  // refazia o layout.
   const wave = start => [[start, HIDDEN], [start, pose(0, 0, .3333, .3333, .9), RIPPLE], [start + 1320, pose(0, 0, 1, 1, 0)]];
   const CALL = { ...dots([[0, REST], [240, pose(0, 0, 1.25)], [576, REST]]), wave1: wave(0), wave2: wave(450) };
   const hop = start => dots([[start, REST], [start + 130, pose(0, 2, 1.12, .84)], [start + 400, pose(0, -17, .96, 1.06), FALL], [start + 650, pose(0, 2, 1.15, .8)], [start + HOP, REST]]);
@@ -113,7 +93,6 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu?.open
   const nudge = start => ({ chevron: [[start, REST], [start + 110, pose(4)], [start + 330, REST]] });
   const merge = (...parts) => { const all = {}; for (const part of parts) for (const [name, list] of Object.entries(part)) (all[name] ||= []).push(...list); return all; };
 
-  // hop/hopMs: onde o pulo começa e quanto dura. lap: onde as bolinhas voltam a andar. pause: parado depois do pulo, sem animação ligada.
   const MOTIONS = {
     T: { ms: LAP, parts: merge(lap(0), { chevron: [[1920, REST], [2112, pose(4)], [2352, REST]] }) },
     E: { ms: LAP, parts: CALL },
@@ -130,9 +109,6 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu?.open
   }));
   for (const motion of Object.values(MOTIONS)) motion.frames = framesOf(motion.parts, motion.ms, part => (isHiddenAtRest(part) ? HIDDEN : REST));
 
-  // Pergunta antiga, com o aro parado em volta da bolinha do meio (28/12/2026, print do Danilo: o aro cortava as de cima e de baixo).
-  // Nada passa por ele: trabalhando, só a de cima e a de baixo andam, menores e mais afastadas, sem juntar no meio; terminou, o aro
-  // pula junto com o que está dentro. A seta não avança, porque encostaria nele. Os tempos do ciclo são os mesmos.
   const RING = { wave1: pose(0, 0, .5), dot1: pose(0, 0, .62), dot2: pose(0, 0, .62), dot3: pose(0, 0, .62) };
   const RING_WORK = { wave1: pose(0, 0, .45), dot1: pose(0, -21, .5), dot2: pose(0, 0, .62), dot3: pose(0, 21, .5) };
   const RING_AHEAD = { dot1: pose(8, -21, .5), dot3: pose(8, 21, .5) };
@@ -148,7 +124,6 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu?.open
   };
   for (const [key, parts] of Object.entries(QUIET)) MOTIONS[key].quietFrames = framesOf(parts, MOTIONS[key].ms, part => ringOf(key)[part]);
 
-  // "Reduzir movimento": desenho parado, e as marcas também se somam. Três pontos = trabalhando; aro = espera; traço = terminou.
   function stillOf(key) {
     const T = key.includes('T'), E = key.includes('E'), F = key.includes('F'), lift = F ? -8 : 0, still = {};
     if (T && E) Object.assign(still, F ? { wave1: pose(0, lift, .36), dot1: pose(0, lift - 18, .45), dot2: pose(0, lift, .45), dot3: pose(0, lift + 18, .45) } : RING_WORK);
@@ -159,21 +134,14 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu?.open
     return still;
   }
 
-  // Um relógio para todos os símbolos de uma tela. Trocou o estado no meio do movimento: tudo volta ao lugar em 260 ms, de onde
-  // está, e o novo começa dali (sem salto).
-  // callFor: por quanto tempo uma pergunta toca a onda. Depois a onda vira o aro parado, até vir pergunta nova; trabalho e terminado
-  // seguem andando com o aro ali (25/12/2026, pedido do Danilo: esperando por horas, a onda custava 15% do processador). O site não
-  // passa nada e toca sempre.
   function createMotion({ isReduced = () => false, callFor = Infinity } = {}) {
     const symbols = new Map(); // desenho -> animações dele
-    // asked: o que acontece. target: o que se move (sem o E, quando a pergunta já chamou o tempo dela).
     let asked = '', callUntil = 0, isQuiet = false, callTimer = 0;
     let target = '', current = null, last = '', wantsJump = false, isStopped = false, hopTimer = 0, pauseTimer = 0;
     const elapsed = () => performance.now() - current.origin;
     const partOf = (symbol, part) => symbol.querySelector(PARTS[part]);
     const cancel = symbol => { for (const animation of symbols.get(symbol) || []) animation.cancel(); };
 
-    // O aro parado no lugar da onda. Só esperando, é o desenho inteiro do "reduzir movimento".
     const quietOf = () => (isQuiet ? ringOf(target) : {});
     function aim() {
       clearTimeout(callTimer);
@@ -207,7 +175,6 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu?.open
     }
     function begin() {
       const before = last, isJump = wantsJump, isNewQuestion = target.includes('E') && !before.includes('E'); last = ''; wantsJump = false;
-      // Quem já foi visto na hora em que terminou (a tela aberta era a dele) ainda ganha um pulo, uma vez.
       const kind = isJump && !isNewQuestion && !target.includes('F') ? MOTIONS[`${target}F`] && `${target}F` : target, motion = MOTIONS[kind];
       if (!motion) { halt(); return; }
       if (kind === 'F' && before && !isJump) { rest(); return; }
@@ -223,11 +190,9 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu?.open
       const motion = MOTIONS[kind], spent = elapsed() % motion.ms - motion.hop, isHopping = spent >= 0 && spent < motion.hopMs;
       if (isHopping) wantsJump = false;
       if (kind === target && !wantsJump && current.isQuiet === isQuiet) { clearTimeout(hopTimer); return; }
-      // Só foi visto: o pulo que está no ar termina antes de sair do ciclo.
       if (isHopping && kind.replace('F', '') === target) { clearTimeout(hopTimer); hopTimer = setTimeout(change, motion.hopMs - spent); return; }
       last = kind;
       const model = [...symbols.keys()].find(symbol => symbols.get(symbol).length); if (!model) { begin(); return; }
-      // Com o aro parado, a de cima e a de baixo não atravessam o aro: somem onde estão e aparecem no lugar novo.
       const frames = {}, quiet = quietOf(), wasQuiet = current.isQuiet, isOutside = wasQuiet && kind.includes('T') && target.includes('T');
       for (const part of Object.keys(PARTS)) {
         const { transform, opacity } = getComputedStyle(partOf(model, part)), from = transform === 'none' ? 'matrix(1, 0, 0, 1, 0, 0)' : transform;
@@ -239,15 +204,12 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu?.open
     return {
       add: mount, has: symbol => symbols.has(symbol),
       remove(symbol) { cancel(symbol); symbols.delete(symbol); },
-      // key: '' ou as letras do que acontece; hasFinished: um terminou agora, pula já.
-      // hasNewQuestion: a onda ganha o tempo dela de novo. A mesma pergunta aberta não ganha.
       show(key, hasFinished = false, hasNewQuestion = false) {
         const wasQuiet = isQuiet;
         if (!key.includes('E')) callUntil = 0; else if (hasNewQuestion || !callUntil) callUntil = performance.now() + callFor;
         asked = key; if (hasFinished) wantsJump = true;
         aim(); if (wasQuiet && !isQuiet) mountAll(); change();
       },
-      // Tela escondida: nenhuma animação nem relógio. Ao voltar, começa do que vale agora.
       stop() { isStopped = true; clearTimeout(callTimer); wantsJump = false; last = ''; halt(); },
       resume() { if (!isStopped) return; isStopped = false; wantsJump = false; aim(); change(); },
       refresh() { aim(); halt(); last = ''; change(); },
@@ -256,10 +218,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu?.open
   }
   root.SymbolMotion = { MOTIONS, stillOf, createMotion };
 })(typeof window === 'undefined' ? globalThis : window);
-/* fim da cópia */
 
-// Estado vivo das cenas. O símbolo do ShellNod segue os agentes com a regra do app: alguém trabalha, as três bolinhas andam;
-// alguém espera, o ponto toca; alguém terminou, ele pula. As três coisas se somam num ciclo só.
 function followStates(scene) {
   const motion = window.SymbolMotion.createMotion({ isReduced: () => calm })
   let marks = [], before = new Map()
@@ -271,7 +230,6 @@ function followStates(scene) {
     before = new Map(rings.map(ring => [ring, ring.dataset.st]))
     motion.show((has('work') ? 'T' : '') + (has('wait') ? 'E' : '') + (has('done') ? 'F' : ''), hasFinished)
   }
-  // A cena que recomeça ou volta à vista parte do zero, com os símbolos que estão nela agora.
   const restart = () => {
     motion.stop()
     for (const mark of marks) motion.remove(mark)
@@ -281,7 +239,6 @@ function followStates(scene) {
     if (!scene.classList.contains('asleep')) motion.resume()
   }
   new MutationObserver(changes => { if (changes.some(c => c.target === scene && c.type === 'childList' && [...c.addedNodes].some(n => n.nodeType === 1 && !n.matches('.scene-cursor, .scene-ripple')))) restart(); else if (changes.some(c => c.type === 'attributes')) read() }).observe(scene, { subtree: true, childList: true, attributes: true, attributeFilter: ['data-st', 'hidden'] })
-  // Os anéis giram juntos, e o que aparece no meio entra na volta dos outros.
   scene.addEventListener('animationstart', e => {
     if (e.animationName !== 'state-spin') return
     for (const animation of e.target.getAnimations({ subtree: true })) if (animation.animationName === 'state-spin' && animation.playState === 'running') animation.startTime = 0
@@ -296,7 +253,6 @@ function followStates(scene) {
 }
 for (const scene of all('[data-scene]')) followStates(scene)
 
-// Fora das cenas (topo, abertura, fechamento e rodapé): o mesmo ciclo, repetindo enquanto está à vista.
 for (const mark of all('[data-cycle]')) {
   const motion = window.SymbolMotion.createMotion({ isReduced: () => calm })
   motion.add(mark); motion.stop(); motion.show(mark.dataset.cycle)
@@ -304,47 +260,6 @@ for (const mark of all('[data-cycle]')) {
 }
 
 ;
-/*
- * Cenas do produto em uso (skill landing-page, scenes.md): a tela real do produto, copiada em HTML com dados de
- * demonstração, conta um uso sozinha. Uma seta branca desliza até cada botão, clica (onda roxa), digita, arrasta e a
- * tela muda. Sem vídeo: leve, nítido em qualquer tamanho e legível sem JavaScript.
- *
- * Copie este arquivo para a página e carregue com <script src="scene-player.js" defer></script>. Cada cena:
- *
- *   <figure>
- *     <div data-scene data-proof="screen-board" aria-label="Quadro de tarefas"> ...a tela copiada...
- *       <script type="application/json" data-scene-script>
- *         [{ "click": "#new" }, { "type": "#title", "text": "Revisar contrato" }, { "set": "#card", "addClass": "is-done" }]
- *       </script>
- *     </div>
- *     <figcaption>Tela real do <produto>, com dados de demonstração</figcaption>
- *   </figure>
- *
- * Ações (uma por passo; o seletor procura dentro da cena):
- *   point "<sel>"                     a seta desliza em curva até o elemento
- *   click "<sel>"                     desliza, aperta e solta a onda roxa
- *   type "<sel>", text "..."          escreve letra a letra (campo ou texto); "speed" em ms por letra
- *   set "<sel>", addClass/removeClass/toggleClass "a b", attr {...}, text "..."   muda a tela
- *   state "nome"                      põe data-state="nome" na cena (o CSS da página mostra cada estado)
- *   show "<sel>" / hide "<sel>"       entra e sai (opacidade e 8 px)
- *   drag "<sel>", to "<sel>"          a seta leva o elemento até o destino, onde ele fica
- *   scroll "<sel>", to 320 | "<sel>"  rola uma lista dentro da cena
- *   count "<sel>", to 12              número subindo (só dentro da cena; número de prova aparece pronto)
- *   wait 800                          espera, em ms
- *   together [passos]                 passos ao mesmo tempo
- *
- * Comportamento:
- *   - toca só com 35% da cena na tela; pausa fora dela e com a aba escondida; repete depois de data-loop-pause ms
- *     (padrão 2600), voltando a tela ao começo;
- *   - "reduzir movimento": sem seta e sem espera, a cena vai direto ao estado final e para (data-scene-final);
- *   - "sua vez": com mouse de verdade em cima da cena, o roteiro pausa e a seta some (data-your-turn); ao sair, volta;
- *     Com data-keep-playing na cena, o mouse em cima não pausa: serve para a tela grande, em que ele está quase sempre em cima;
- *   - data-tilt="6" (graus) num quadro: inclina seguindo o mouse, só com ponteiro fino; volta ao sair;
- *   - data-flatten="12" (graus) num quadro: começa deitado e se endireita conforme a página rola;
- *   - data-chapter="nome" data-stage="#palco" num texto: ao rolar até ele, o palco recebe data-chapter="nome".
- * Celular: a cena é o celular desenhado (moldura incluída); a seta anda por cima dele e pode passar da borda.
- * O passo atual fica em data-scene-step, para conferir. Testar: node --test claude/skills/landing-page/template/scene-player.test.cjs
- */
 (function (root, factory) {
   const api = factory()
   if (typeof module === 'object' && module.exports) module.exports = api
@@ -359,7 +274,6 @@ for (const mark of all('[data-cycle]')) {
 
   const actionOf = step => ACTIONS.find(name => step && typeof step === 'object' && Object.prototype.hasOwnProperty.call(step, name))
 
-  /** Erros do roteiro, em português, para o console e para o teste. */
   function validateScript(steps, where = 'roteiro') {
     if (!Array.isArray(steps)) return [`${where}: o roteiro é uma lista de passos`]
     const errors = []
@@ -377,10 +291,6 @@ for (const mark of all('[data-cycle]')) {
     return errors
   }
 
-  /**
-   * Relógio que pausa: guarda os motivos (fora da tela, aba escondida, a pessoa com o mouse em cima) e só anda
-   * sem nenhum. As animações registradas param e voltam junto.
-   */
   function createControl(timers = { set: (fn, ms) => setTimeout(fn, ms) }) {
     const reasons = new Set()
     const animations = new Set()
@@ -397,7 +307,6 @@ for (const mark of all('[data-cycle]')) {
         ready.forEach(fn => fn())
       },
       whenPlaying() { return reasons.size ? new Promise(fn => waiters.push(fn)) : Promise.resolve() },
-      /** Espera ms de tempo tocando: pausa não conta. */
       async sleep(ms) {
         let left = ms
         while (left > 0) {
@@ -407,7 +316,6 @@ for (const mark of all('[data-cycle]')) {
           if (!reasons.size) left -= slice
         }
       },
-      /** Animação da Web Animations que obedece à pausa. */
       async track(animation) {
         animations.add(animation)
         if (reasons.size) animation.pause()
@@ -417,7 +325,6 @@ for (const mark of all('[data-cycle]')) {
     return control
   }
 
-  /** Roda os passos em ordem; `ops` faz cada ação (na página ou, no teste, de mentira). */
   async function runSteps(steps, ops, control, onStep = () => {}) {
     for (let i = 0; i < steps.length; i++) {
       await control.whenPlaying()
@@ -433,7 +340,6 @@ for (const mark of all('[data-cycle]')) {
     return ops[name](step)
   }
 
-  // ---------- na página ----------
 
   const CSS = `
 [data-scene]{position:relative}
@@ -460,7 +366,6 @@ for (const mark of all('[data-cycle]')) {
     document.head.appendChild(style)
   }
 
-  /** Ações de verdade dentro de uma cena. Coordenadas em px da cena, sem a inclinação. */
   function sceneOps(scene, control, { instant }) {
     const find = selector => {
       const el = scene.querySelector(selector)
@@ -571,7 +476,6 @@ for (const mark of all('[data-cycle]')) {
     try { return JSON.parse(tag.textContent) } catch (e) { console.warn(`[scene-player] roteiro ilegível: ${e.message}`); return null }
   }
 
-  /** Liga uma cena: roteiro, visibilidade, pausa, "sua vez" e "reduzir movimento". */
   function playScene(scene, steps = readScript(scene)) {
     if (!steps || scene.__scenePlayer) return scene.__scenePlayer || null
     const errors = validateScript(steps, scene.id || 'cena')
@@ -590,7 +494,6 @@ for (const mark of all('[data-cycle]')) {
     scene.__scenePlayer = player
     const report = e => console.warn(`[scene-player] ${e.message}`)
 
-    // Reduzir movimento: sem seta e sem espera, direto ao fim.
     if (isReduced()) {
       addCursor()
       runSteps(steps, sceneOps(scene, control, { instant: true }), control).then(() => scene.setAttribute('data-scene-final', ''), report)
@@ -604,7 +507,6 @@ for (const mark of all('[data-cycle]')) {
     const onTab = () => (document.hidden ? control.pause('tab') : control.resume('tab'))
     document.addEventListener('visibilitychange', onTab)
     onTab()
-    // "Sua vez": só mouse de verdade; toque e caneta passam sem pausar.
     scene.addEventListener('pointerenter', e => {
       if (e.pointerType !== 'mouse' || !isFinePointer() || scene.hasAttribute('data-keep-playing')) return
       scene.setAttribute('data-your-turn', '')
@@ -657,7 +559,6 @@ for (const mark of all('[data-cycle]')) {
       queued = false
       for (const frame of frames) {
         const max = Number(frame.getAttribute('data-flatten')) || 12
-        // Deitado com o topo da moldura no fim da tela; reto quando ela chega a um terço da altura.
         const progress = Math.min(1, Math.max(0, (innerHeight - frame.getBoundingClientRect().top) / (innerHeight * 0.66)))
         frame.style.setProperty('--flatten-x', `${(max * (1 - progress)).toFixed(2)}deg`)
       }
@@ -688,13 +589,13 @@ for (const mark of all('[data-cycle]')) {
 })
 
 ;
-// Movimento só das páginas do site: menu Recursos, "Escolha você" e o palco da direção B. O resto está em page.js.
 for (const mega of document.querySelectorAll('.mega')) {
   document.addEventListener('click', e => { if (!mega.contains(e.target)) mega.open = false })
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && mega.open) { mega.open = false; mega.querySelector('summary').focus() } })
 }
 
-// Pausar e continuar, ao lado da legenda: a cena não para mais com o mouse em cima. Com "reduzir movimento" ela já está parada.
+if (matchMedia('(max-width: 600px)').matches) for (const fold of document.querySelectorAll('.fold, .faq details:not(.stays)')) fold.open = false
+
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) for (const figure of document.querySelectorAll('.shot')) {
   const button = document.createElement('button')
   button.type = 'button'
@@ -710,11 +611,9 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) for (const figure o
   figure.querySelector('figcaption').append(button)
 }
 
-// "Escolha você": para o roteiro e põe a peça no lado pedido. "Ver a demonstração" recomeça a cena do começo.
 for (const box of document.querySelectorAll('[data-chooser]')) {
   const isPlace = box.dataset.chooser === 'place'
   let scene = box.closest('.act').querySelector('[data-scene]')
-  // O motor já pôs a seta dele na cena; guardada junto, a cena recomeçaria com duas.
   const start = scene.cloneNode(true)
   start.querySelectorAll('.scene-cursor').forEach(cursor => cursor.remove())
   const first = start.innerHTML
@@ -734,7 +633,6 @@ for (const box of document.querySelectorAll('[data-chooser]')) {
       cam.toggleAttribute('data-thin', isExtra)
     }
     for (const b of sides) b.setAttribute('aria-pressed', b.dataset.side === side)
-    // Deitado, o menu não recolhe (app: shell-bar.js).
     extra.disabled = !isPlace && !['left', 'right'].includes(side)
     extra.setAttribute('aria-pressed', isExtra)
     play.hidden = false
@@ -745,7 +643,6 @@ for (const box of document.querySelectorAll('[data-chooser]')) {
     isMine = false; isExtra = false; side = 'top'
     for (const b of [...sides, extra]) b.setAttribute('aria-pressed', 'false')
     extra.disabled = false; play.hidden = true; sides[0].focus()
-    // Um motor novo, com a tela do começo: o roteiro antigo parou no meio de outro estado.
     const fresh = scene.cloneNode(false)
     for (const name of ['data-your-turn', 'data-paused']) fresh.removeAttribute(name)
     fresh.innerHTML = first
@@ -758,7 +655,6 @@ for (const box of document.querySelectorAll('[data-chooser]')) {
   })
 }
 
-// O palco: a rolagem escolhe a cena; clicar na aba rola até ela.
 for (const stage of document.querySelectorAll('[data-theater]')) {
   const wide = matchMedia('(min-width: 1000px)')
   const acts = [...stage.querySelectorAll('.act')], tabs = [...stage.querySelectorAll('[role=tab]')]
@@ -785,15 +681,10 @@ for (const stage of document.querySelectorAll('[data-theater]')) {
 }
 
 ;
-// Lista de espera: valida, envia uma vez só e mostra o resultado no lugar. As funções puras são testadas no Node.
-// Destino (data-endpoint): a função join_waitlist do Supabase da lista (supabase/migrations), pela API pública. A chave
-// é a publicável, feita para ficar à vista. Qualquer 2xx é sucesso, inclusive e-mail repetido.
 const isEmail = value => value.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(value)
 
-/** De onde a pessoa veio: só as marcações de campanha, cortadas; nada do endereço completo. */
 const sourceOf = search => Object.fromEntries([...new URLSearchParams(search)].filter(([key]) => /^utm_(source|medium|campaign)$/.test(key)).map(([key, value]) => [key, value.slice(0, 80)]))
 
-/** help: o que marcou quem quer ajudar com Mac e iPhone. A lista comum manda só os três campos de sempre. */
 async function sendEmail({ endpoint, key, email, source, website, help, fetcher, isLocal }) {
   if (!endpoint) return isLocal ? 'test' : 'closed'
   try {
